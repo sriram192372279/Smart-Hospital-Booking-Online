@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Hospital Booking{% endblock %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 mt-5">
+    <div class="col-lg-6 hero-text">
+        <h1 class="display-3 fw-bold mb-4 hero-title">Book Your Appointment <span class="text-primary">Instantly</span> in Hyderabad</h1>
+        <p class="lead text-light mb-5 hero-subtitle">Access the best healthcare services in the city. Find top hospitals, expert doctors, and book slots in seconds. Reliable, fast, and transparent.</p>
+        <div class="d-flex gap-3 hero-btns">
+            <a href="/hospitals" class="btn-primary-custom px-4 py-3">Find a Hospital</a>
+            <a href="/register" class="btn btn-outline-light rounded-pill px-4 py-3 border-2">Get Started</a>
+        </div>
+        
+        <div class="mt-5 d-flex gap-4 hero-stats">
+            <div>
+                <h3 class="fw-bold mb-0">50+</h3>
+                <small class="text-muted">Hospitals</small>
+            </div>
+            <div class="vr bg-light opacity-25"></div>
+            <div>
+                <h3 class="fw-bold mb-0">500+</h3>
+                <small class="text-muted">Doctors</small>
+            </div>
+            <div class="vr bg-light opacity-25"></div>
+            <div>
+                <h3 class="fw-bold mb-0">10k+</h3>
+                <small class="text-muted">Happy Patients</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 d-none d-lg-block hero-image" data-aos="zoom-in">
+        <div class="glass-card p-0 overflow-hidden position-relative shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1000" alt="Hospital" class="img-fluid opacity-75">
+            <div class="position-absolute bottom-0 start-0 w-100 p-4 bg-dark bg-opacity-50 backdrop-blur">
+                <p class="mb-0 fw-bold"><i class="fas fa-check-circle text-success me-2"></i> Verified Partner Hospitals</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5 pt-5">
+    <h2 class="text-center fw-bold mb-5" data-aos="fade-up">Why Choose SmartEase?</h2>
+    <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card text-center h-100">
+                <i class="fas fa-location-dot fa-3x text-primary mb-4"></i>
+                <h4>City Focused</h4>
+                <p class="text-light">Dedicated infrastructure for Hyderabad City with localized data.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="glass-card text-center h-100">
+                <i class="fas fa-calendar-check fa-3x text-primary mb-4"></i>
+                <h4>Instant Booking</h4>
+                <p class="text-light">Real-time slot availability check and instant confirmation.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="glass-card text-center h-100">
+                <i class="fas fa-user-shield fa-3x text-primary mb-4"></i>
+                <h4>Private & Secure</h4>
+                <p class="text-light">Your medical data and appointment history are safe with us.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    gsap.from(".hero-title", { duration: 1, y: 50, opacity: 0, ease: "power4.out" });
+    gsap.from(".hero-subtitle", { duration: 1, y: 30, opacity: 0, delay: 0.3, ease: "power4.out" });
+    gsap.from(".hero-btns", { duration: 1, y: 20, opacity: 0, delay: 0.6, ease: "power4.out" });
+    gsap.from(".hero-stats", { duration: 1, opacity: 0, delay: 0.9, ease: "power4.out" });
+    gsap.from("#nav-logo", { duration: 1, x: -50, opacity: 0, ease: "back.out(1.7)" });
+</script>
+{% endblock %}

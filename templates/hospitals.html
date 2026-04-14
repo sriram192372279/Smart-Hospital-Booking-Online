@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Hospitals - SmartEase{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-md-8">
+        <h2 class="fw-bold">Hospitals in <span class="text-primary">Hyderabad City</span></h2>
+        <p class="text-muted">Find the best healthcare facilities near you.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <div class="glass-card d-inline-block px-3 py-2 border-0">
+            <i class="fas fa-location-crosshairs text-primary me-2"></i>
+            Current City: <strong>Hyderabad</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Filter Sidebar -->
+    <div class="col-lg-3">
+        <div class="glass-card shadow-sm">
+            <h5 class="fw-bold mb-4"><i class="fas fa-filter me-2 text-primary"></i>Filters</h5>
+            <form action="/hospitals" method="GET">
+                <div class="mb-4">
+                    <label class="form-label small text-muted">Specialization</label>
+                    <select class="form-control-custom" name="specialization">
+                        <option value="">All Specializations</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Dermatology">Dermatology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                        <option value="General Surgery">General Surgery</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small text-muted">Availability</label>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" id="availToday">
+                        <label class="form-check-label small text-theme" for="availToday">Available Today</label>
+                    </div>
+                </div>
+                <button class="btn-primary-custom w-100">Apply Filters</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hospital Cards -->
+    <div class="col-lg-9">
+        <div class="row g-4" id="hospital-list">
+            {% for hospital in hospitals %}
+            <div class="col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ loop.index0 * 100 }}">
+                <div class="glass-card h-100 p-0 overflow-hidden">
+                    <div style="height: 180px; overflow: hidden; position: relative;">
+                        <img src="{{ hospital.image_url or 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=800' }}" class="w-100" style="object-fit: cover; height: 100%;">
+                        <div class="position-absolute top-0 end-0 p-3">
+                            <span class="badge bg-warning text-dark px-3 py-2 rounded-pill shadow">
+                                <i class="fas fa-star me-1"></i> {{ hospital.rating }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="fw-bold mb-2 text-white">{{ hospital.name }}</h4>
+                        <p class="text-theme opacity-75 small mb-4"><i class="fas fa-map-marker-alt me-2 text-primary"></i>{{ hospital.address }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge status-approved small"><i class="fas fa-circle-check me-1"></i> Available</span>
+                            <a href="/hospital/{{ hospital.id }}/doctors" class="btn-primary-custom btn-sm">View Doctors</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            {% if not hospitals %}
+            <div class="col-12 text-center py-5">
+                <div class="glass-card py-5">
+                    <i class="fas fa-hospital-user fa-4x text-muted mb-4"></i>
+                    <h3>No Hospitals Found</h3>
+                    <p class="text-muted">Try adjusting your filters or check back later.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

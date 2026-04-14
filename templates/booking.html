@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment - SmartEase{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-card mb-5">
+            <div class="d-flex align-items-center gap-4 mb-5 pb-4 border-bottom border-light border-opacity-10">
+                <img src="{{ doctor.image_url or 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400' }}" class="rounded-pill border border-2 border-primary" style="width: 80px; height: 80px; object-fit: cover;">
+                <div>
+                    <h3 class="fw-bold mb-1">{{ doctor.name }}</h3>
+                    <p class="text-primary mb-0">{{ doctor.specialization }} | {{ hospital.name }}</p>
+                </div>
+            </div>
+
+            <h5 class="fw-bold mb-4">Select Schedule</h5>
+            <form action="/book/{{ doctor.id }}" method="POST">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">Appointment Date</label>
+                        <input type="date" name="date" class="form-control-custom" required min="{{ min_date }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small text-muted">Preferred Time Slot</label>
+                        <select name="time_slot" class="form-control-custom" required>
+                            <option value="">Choose a slot</option>
+                            <option value="09:00:00">09:00 AM</option>
+                            <option value="10:00:00">10:00 AM</option>
+                            <option value="11:00:00">11:00 AM</option>
+                            <option value="14:00:00">02:00 PM</option>
+                            <option value="15:00:00">03:00 PM</option>
+                            <option value="16:00:00">04:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="mt-5 p-4 bg-primary bg-opacity-10 rounded-4 border border-primary border-opacity-20 mb-5">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fas fa-info-circle text-primary fs-4"></i>
+                        <p class="mb-0 small text-muted">By booking this appointment, you agree to show up @15 mins before the selected slot. Cancellation is allowed up to 2 hours before.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary-custom w-100 py-3 fs-5">Confirm Booking Now</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register - SmartEase{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 500px;">
+    <div class="glass-card">
+        <h2 class="fw-bold mb-4 text-center">Join SmartEase</h2>
+        <p class="text-muted text-center mb-5">Start your journey to better healthcare today</p>
+        
+        <form id="registerForm" action="/register" method="POST">
+            <div class="mb-3">
+                <label class="form-label small text-muted">Full Name</label>
+                <input type="text" name="name" class="form-control-custom" placeholder="John Doe" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-muted">Email Address</label>
+                <input type="email" name="email" class="form-control-custom" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-muted">Phone Number</label>
+                <input type="tel" name="phone" class="form-control-custom" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label small text-muted">Password</label>
+                <input type="password" name="password" class="form-control-custom" placeholder="••••••••" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label small text-muted">Register As</label>
+                <select name="role" class="form-control-custom">
+                    <option value="patient">Patient</option>
+                    <option value="admin">Hospital Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary-custom w-100 py-3 mb-4">Create Account</button>
+            <p class="text-center text-muted small">Already part of us? <a href="/login" class="text-primary text-decoration-none">Sign In</a></p>
+        </form>
+    </div>
+</div>
+{% endblock %}

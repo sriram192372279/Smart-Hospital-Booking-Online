@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - SmartEase{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col">
+        <h2 class="fw-bold">Welcome back, <span class="text-primary">{{ user.name }}</span></h2>
+        <p class="text-muted">Manage your health and upcoming appointments here.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-5">
+    <div class="glass-card stat-card">
+        <small class="text-muted text-uppercase fw-bold">Active Bookings</small>
+        <div class="stat-value">{{ stats.active }}</div>
+    </div>
+    <div class="glass-card stat-card">
+        <small class="text-muted text-uppercase fw-bold">Total Appointments</small>
+        <div class="stat-value">{{ stats.total }}</div>
+    </div>
+    <div class="glass-card stat-card">
+        <small class="text-muted text-uppercase fw-bold">Past Consultations</small>
+        <div class="stat-value">{{ stats.past }}</div>
+    </div>
+</div>
+
+<div class="glass-card mt-5">
+    <h4 class="fw-bold mb-4">Your Appointment History</h4>
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Hospital</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td class="fw-bold text-theme">{{ appt.doctor_name }}</td>
+                    <td class="text-muted">{{ appt.hospital_name }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.time_slot }}</td>
+                    <td>
+                        <span class="badge-status status-{{ appt.status }}">{{ appt.status.capitalize() }}</span>
+                    </td>
+                    <td>
+                        {% if appt.status == 'pending' or appt.status == 'approved' %}
+                        <form action="/cancel-appointment/{{ appt.id }}" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger border-0"><i class="fas fa-times me-1"></i> Cancel</button>
+                        </form>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                
+                {% if not appointments %}
+                <tr>
+                    <td colspan="6" class="text-center py-4 text-muted small">No appointment records found.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Celebration for successful booking
+    window.addEventListener('load', () => {
+        const successMessages = document.querySelectorAll('.alert-success');
+        if (successMessages.length > 0) {
+            const hasBookingSuccess = Array.from(successMessages).some(el => el.textContent.includes('booked successfully'));
+            if (hasBookingSuccess) {
+                var duration = 5 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+                function randomInRange(min, max) {
+                    return Math.random() * (max - min) + min;
+                }
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    var particleCount = 50 * (timeLeft / duration);
+                    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+                }, 250);
+            }
+        }
+    });
+
+    gsap.from(".stat-card", {
+        duration: 0.8,
+        y: 20,
+        opacity: 0,
+        stagger: 0.2,
+        ease: "power2.out"
+    });
+</script>
+{% endblock %}

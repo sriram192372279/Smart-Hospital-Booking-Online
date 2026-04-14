@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - SmartEase{% endblock %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-8">
+        <h2 class="fw-bold">Administrator <span class="text-primary">Console</span></h2>
+        <p class="text-muted">Real-time pulse of the Smart Multi-Hospital System.</p>
+    </div>
+    <div class="col-4 text-end">
+        <button class="btn btn-outline-primary rounded-pill px-4 me-2" data-bs-toggle="modal" data-bs-target="#addHospitalModal"><i class="fas fa-plus me-2"></i>Hospital</button>
+        <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#addDoctorModal"><i class="fas fa-user-md me-2"></i>Doctor</button>
+    </div>
+</div>
+
+<div class="dashboard-grid mb-5">
+    <div class="glass-card stat-card border-primary border-opacity-25">
+        <i class="fas fa-hospital text-primary mb-2"></i>
+        <small class="text-muted d-block uppercase fw-bold">Hospitals</small>
+        <div class="stat-value">{{ stats.hospitals }}</div>
+    </div>
+    <div class="glass-card stat-card border-secondary border-opacity-25">
+        <i class="fas fa-user-md text-secondary mb-2"></i>
+        <small class="text-muted d-block uppercase fw-bold">Doctors</small>
+        <div class="stat-value">{{ stats.doctors }}</div>
+    </div>
+    <div class="glass-card stat-card border-info border-opacity-25">
+        <i class="fas fa-calendar-check text-info mb-2"></i>
+        <small class="text-muted d-block uppercase fw-bold">Bookings</small>
+        <div class="stat-value">{{ stats.bookings }}</div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-12">
+        <div class="glass-card">
+            <h4 class="fw-bold mb-4">Pending Approval Requests</h4>
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Schedule</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appt in pending_appointments %}
+                        <tr>
+                            <td>{{ appt.user_name }}</td>
+                            <td class="text-theme">{{ appt.doctor_name }}</td>
+                            <td>{{ appt.appointment_date }} @ {{ appt.time_slot }}</td>
+                            <td><span class="badge-status status-pending">Pending</span></td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <form action="/approve-appointment/{{ appt.id }}" method="POST">
+                                        <button class="btn btn-sm btn-success rounded-pill px-3"><i class="fas fa-check me-1"></i> Approve</button>
+                                    </form>
+                                    <form action="/cancel-appointment/{{ appt.id }}?admin=true" method="POST">
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3">Decline</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        
+                        {% if not pending_appointments %}
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted small">Great! No pending requests.</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Example (Add Hospital) -->
+<div class="modal fade" id="addHospitalModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card p-0 overflow-hidden border-0">
+            <div class="modal-header border-light border-opacity-10 p-4">
+                <h5 class="modal-title fw-bold">Register New Hospital</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4 text-start">
+                <form action="/admin/add-hospital" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Hospital Name</label>
+                        <input type="text" name="name" class="form-control-custom" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Address in Hyderabad</label>
+                        <textarea name="address" class="form-control-custom" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Initial Rating (1-5)</label>
+                        <input type="number" name="rating" step="0.1" max="5" class="form-control-custom" required>
+                    </div>
+                    <button class="btn-primary-custom w-100 py-3 mt-3">Register Facility</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Doctor -->
+<div class="modal fade" id="addDoctorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-card p-0 overflow-hidden border-0">
+            <div class="modal-header border-light border-opacity-10 p-4">
+                <h5 class="modal-title fw-bold text-white">Add New Doctor</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-toggle="modal"></button>
+            </div>
+            <div class="modal-body p-4 text-start">
+                <form action="/admin/add-doctor" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Full Name</label>
+                        <input type="text" name="name" class="form-control-custom" placeholder="e.g. Dr. Sarah Smith" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Specialization</label>
+                        <input type="text" name="specialization" class="form-control-custom" placeholder="e.g. Cardiology" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Assign Hospital</label>
+                        <select name="hospital_id" class="form-select-custom w-100" required style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); padding: 12px; border-radius: 12px;">
+                            <option value="">Select a Hospital...</option>
+                            {% for h in hospitals %}
+                            <option value="{{ h.id }}">{{ h.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Professional Bio</label>
+                        <textarea name="bio" class="form-control-custom" rows="3" placeholder="Briefly describe the doctor's experience..."></textarea>
+                    </div>
+                    <button class="btn-primary-custom w-100 py-3 mt-3">Add Specialist</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Hospital Booking{% endblock %}</title>
+    <meta name="description" content="Advanced Multi-Hospital Appointment Booking System for Hyderabad City. Book doctors easily and manage your health.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body data-theme="dark">
+    <div class="app-bg-container">
+        <div class="mesh-gradient"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/" id="nav-logo">
+                <i class="fas fa-hand-holding-medical text-primary me-2"></i>SmartEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/hospitals">Hospitals</a>
+                    </li>
+                    {% if session.user_id %}
+                        {% if session.role == 'admin' %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="/admin-dashboard">Admin Panel</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="/dashboard">My Dashboard</a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn-primary-custom py-2" href="/logout">Logout</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="/login">Login</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn-primary-custom py-2" href="/register">Join Now</a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item ms-lg-3">
+                        <button id="theme-toggle" class="btn btn-link text-theme text-decoration-none">
+                            <i class="fas fa-moon" id="theme-icon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} glass-card mb-4 border-0 text-theme" data-aos="fade-down">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-5 text-center text-muted">
+        <div class="container">
+            <div class="mb-4">
+                <p class="mb-2 fw-bold text-theme">Developed by Sriram</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="https://www.linkedin.com/in/chamakuri-sriram-6953152ba?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" class="text-primary fs-4"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/sriram__chamakuri?igsh=MTBhOW5wcnVpaTRqZA%3D%3D&utm_source=qr" target="_blank" class="text-danger fs-4"><i class="fab fa-instagram"></i></a>
+                    <a href="mailto:chamakurisriram@gmail.com" class="text-info fs-4"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <p>&copy; 2026 Smart Multi-Hospital Booking System - Hyderabad. Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-in-out'
+        });
+    </script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDns1gdULSgBjEoopCuSFaWm3eZt4di6es",
+            authDomain: "sriram-project-1-aea78.firebaseapp.com",
+            projectId: "sriram-project-1-aea78",
+            storageBucket: "sriram-project-1-aea78.firebasestorage.app",
+            messagingSenderId: "972940288633",
+            appId: "1:972940288633:web:9a265bdbc5971d8b236aa8",
+            measurementId: "G-K77Q5WET70"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
+
+        // Make Firebase globally available for other scripts
+        window.firebaseApp = app;
+        window.firebaseDB = db;
+        
+        console.log("Firebase initialized successfully!");
+    </script>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
